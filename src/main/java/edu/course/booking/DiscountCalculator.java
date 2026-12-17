@@ -24,10 +24,10 @@ public class DiscountCalculator {
             discount += 2;
         }
 
-        switch (customerType) {
-            case NEW -> { /* no customer-type bonus */ }
-            case REGULAR -> discount += 3;
-            case PREMIUM -> discount += 5;
+        if (customerType == CustomerType.REGULAR) {
+            discount += 3;
+        } else if (customerType == CustomerType.PREMIUM) {
+            discount += 5;
         }
 
         if (totalOrdersInLastYear >= 10) {
